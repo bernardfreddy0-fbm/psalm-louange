@@ -51,8 +51,8 @@ en plateforme **multi-église** : voir [`ROADMAP.md`](ROADMAP.md).
 Prérequis : Node.js 20 ou plus.
 
 ```bash
-git clone https://github.com/<organisation>/<depot>.git
-cd <depot>
+git clone https://github.com/bernardfreddy0-fbm/psalm-louange.git
+cd psalm-louange
 cp .env.example .env      # puis renseigner l'URL de ton API
 npm install
 npm run dev               # serveur de développement
