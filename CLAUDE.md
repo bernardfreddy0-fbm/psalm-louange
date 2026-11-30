@@ -57,5 +57,7 @@ Avant de considérer une tâche finie : `npm run lint`, `npm run test`, `npm run
 `.claude/agents/` et `.claude/rules/` (repris d'ECC, voir `.claude/README.md`) :
 agents de revue `typescript-reviewer`, `react-reviewer`, `rust-reviewer`,
 `security-reviewer`, `code-reviewer`, plus `tdd-guide`, `e2e-runner` et
-`react-build-resolver`. En cas de conflit, **ce fichier et CONTRIBUTING.md
+`react-build-resolver`. Des hooks (`.claude/settings.json`) bloquent
+les secrets au commit, la hausse du plafond de lint, signalent les `console.log`
+et lancent `tsc` en fin de réponse : corrige ce qu'ils remontent. En cas de conflit, **ce fichier et CONTRIBUTING.md
 priment** sur les règles génériques d'ECC.
