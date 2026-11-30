@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    macOS 15+ exige qu'une app DÉCLARE son accès au réseau local, sinon l'OS
+    bloque silencieusement les connexions LAN. Indispensable ici pour DEUX usages :
+      - le pont ProPresenter (API HTTP sur le poste de régie) ;
+      - la découverte des sources NDI (mDNS/Bonjour).
+    Sans cette clé, l'utilisateur ne voit même pas de demande d'autorisation :
+    ça échoue sans message clair.
+  -->
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Psalm se connecte à ProPresenter et aux sources vidéo NDI sur le réseau de la régie pour synchroniser le déroulé du culte.</string>
+
+  <!--
+    Découverte Bonjour. NDI annonce ses sources en _ndi._tcp.
+    ProPresenter est joint par adresse IP + port (configurés dans l'app), donc il
+    ne dépend pas de Bonjour ; à compléter si l'on veut le découvrir automatiquement.
+  -->
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_ndi._tcp</string>
+  </array>
+</dict>
+</plist>

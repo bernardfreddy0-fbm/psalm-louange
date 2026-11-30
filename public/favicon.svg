@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Fond bleu AEF -->
+  <rect width="32" height="32" rx="7" fill="#1e3a6e"/>
+  <!-- Toit de l'église -->
+  <polygon points="16,4 26,13 6,13" fill="#C9A84C"/>
+  <!-- Corps de l'église -->
+  <rect x="9" y="13" width="14" height="14" rx="1" fill="#C9A84C"/>
+  <!-- Porte / entrée -->
+  <rect x="13" y="19" width="6" height="8" rx="1" fill="#1e3a6e"/>
+  <!-- Croix -->
+  <rect x="15" y="6" width="2" height="6" fill="#1e3a6e"/>
+  <rect x="13" y="8" width="6" height="2" fill="#1e3a6e"/>
+</svg>

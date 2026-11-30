@@ -1,0 +1,31 @@
+node_modules/
+dist/
+.env
+.worktrees/
+test-results/
+playwright-report/
+
+# E2E — identifiants des tests de contrat. JAMAIS versionné.
+.env.e2e
+
+# Brainstorm visual companion (local mockups)
+.superpowers/
+
+# Tauri : le scaffold EST suivi (coquille de régie = composant produit).
+# Seuls les artefacts générés sont ignorés.
+src-tauri/target/
+src-tauri/gen/
+
+# Graphify — carte de code : artefact local, jamais versionné
+graphify-out/
+**/graphify-out/
+
+# Environnement et secrets — jamais versionnés
+.env.*
+!.env.example
+
+# Fichiers système et outils locaux
+.DS_Store
+.vercel/
+.gstack/
+.claude/settings.local.json

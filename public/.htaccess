@@ -1,0 +1,64 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# ── Routing React SPA ─────────────────────────────────────────────────────────
+
+# Ne pas réécrire les fichiers et dossiers existants
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tout rediriger vers index.html pour le routing React
+RewriteRule ^ index.html [QSA,L]
+
+# ── Cache ─────────────────────────────────────────────────────────────────────
+
+# Pas de cache pour index.html
+<FilesMatch "^index\.html$">
+  Header set Cache-Control "no-store, no-cache, must-revalidate"
+  Header set Pragma "no-cache"
+</FilesMatch>
+
+# Cache long terme pour les assets versionnés (hash dans le nom de fichier)
+<FilesMatch "\.(js|css|woff2|woff|ttf|eot)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+# Cache moyen terme pour les images et icônes
+<FilesMatch "\.(svg|png|ico|webp|jpg|jpeg)$">
+  Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+
+# ── En-têtes de sécurité ──────────────────────────────────────────────────────
+
+<IfModule mod_headers.c>
+  # Empêche l'intégration dans une iframe (clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Empêche le sniffing MIME (exécution de fichiers malveillants)
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Contrôle du referrer envoyé aux sites tiers
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Désactive les APIs sensibles inutilisées
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # Content Security Policy
+  # script-src 'self'          — JS uniquement depuis ce domaine
+  # style-src  'unsafe-inline' — nécessaire pour les styles inline React/Tailwind
+  # font-src   fonts.gstatic   — Google Fonts
+  # connect-src                — appels API autorisés
+  # worker-src 'self'          — Service Worker
+  # frame-ancestors 'none'     — renforce X-Frame-Options
+  Header always set Content-Security-Policy "\
+default-src 'self'; \
+script-src 'self'; \
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
+font-src 'self' data: https://fonts.gstatic.com; \
+img-src 'self' data: blob: https:; \
+connect-src 'self' https://api-psalm.a-e-f.fr https://admin-psalm.a-e-f.fr; \
+worker-src 'self'; \
+manifest-src 'self'; \
+frame-ancestors 'none'"
+</IfModule>

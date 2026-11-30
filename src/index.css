@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* Dark mode basé sur la classe .dark (ThemeContext) et non sur le media query OS.
+   Sans cette ligne, Tailwind v4 génère dark: avec @media (prefers-color-scheme: dark)
+   → les dark: classes s'ignorent quand l'OS est en mode clair même si l'app est sombre. */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Exact same palette as admin-psalm.a-e-f.fr */
+  --color-background: hsl(220 14% 96%);
+  --color-foreground: hsl(220 15% 15%);
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(220 15% 15%);
+
+  --color-primary: hsl(224 55% 28%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  --color-secondary: hsl(220 14% 96%);
+  --color-secondary-foreground: hsl(220 15% 20%);
+
+  --color-muted: hsl(220 12% 94%);
+  --color-muted-foreground: hsl(220 8% 55%);
+
+  --color-accent: hsl(224 76% 48%);
+  --color-accent-foreground: hsl(0 0% 100%);
+
+  --color-destructive: hsl(0 72% 51%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-success: hsl(152 60% 42%);
+  --color-success-foreground: hsl(0 0% 100%);
+
+  --color-warning: hsl(32 90% 50%);
+  --color-warning-foreground: hsl(0 0% 100%);
+
+  --color-gold: hsl(42 72% 50%);
+  --color-gold-foreground: hsl(0 0% 100%);
+
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(220 15% 15%);
+
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(224 76% 48%);
+
+  /* Sidebar — exact match with admin */
+  --color-sidebar: hsl(224 55% 28%);
+  --color-sidebar-foreground: hsl(0 0% 100%);
+  --color-sidebar-accent: hsl(224 50% 34%);
+  --color-sidebar-accent-foreground: hsl(0 0% 100%);
+  --color-sidebar-border: hsl(224 45% 35%);
+  --color-sidebar-muted: hsl(224 30% 60%);
+
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Une seule courbe pour toute l'interface : sortie rapide, arrivée douce.
+     Redéfinir `--ease-out` change l'utilitaire `ease-out` partout. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--police-texte, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  /* iOS momentum scrolling */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Bottom sheet mobile : animation d'entrée CSS pure ── */
+/* L'animation CSS garantit que le sheet glisse bien depuis le bas,
+   indépendamment du cycle de rendu React. */
+@keyframes sheet-slide-up {
+  from { transform: translateY(100%); opacity: 0.6; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.mobile-sheet {
+  animation: sheet-slide-up 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* Masquer la scrollbar sur les onglets horizontaux (mobile) */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Meilleure zone de tap sur mobile */
+@media (max-width: 767px) {
+  button, a, [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Barre latérale : la couleur choisie par le membre si elle existe, SINON celle
+   du thème de l'église (`--color-sidebar`, redéfini par chaque thème et par sa
+   déclinaison sombre). Le repli était auparavant une valeur codée en dur, ce
+   qui rendait le jeton de thème inopérant : la barre restait bleu marine sous
+   les quatre thèmes. */
+.sidebar-gradient {
+  background: linear-gradient(180deg, var(--sidebar-color-override, var(--color-sidebar)) 0%, color-mix(in srgb, var(--sidebar-color-override, var(--color-sidebar)) 85%, black) 100%) !important;
+}
+
+/* Inputs dark mode — global */
+.dark input:not([type="radio"]):not([type="checkbox"]),
+.dark select,
+.dark textarea {
+  background-color: var(--color-muted);
+  color: var(--color-foreground);
+  border-color: var(--color-border);
+  color-scheme: dark;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--color-muted-foreground);
+}
+.dark option {
+  background-color: var(--color-card);
+}
+
+/* Mode sombre — Option C (Immersif) */
+.dark {
+  --color-background: hsl(222 22% 7%);
+  --color-foreground: hsl(220 20% 95%);
+  --color-card: hsl(222 20% 11%);
+  --color-card-foreground: hsl(220 20% 95%);
+  --color-secondary: hsl(222 20% 11%);
+  --color-secondary-foreground: hsl(220 20% 90%);
+  --color-muted: hsl(222 18% 15%);
+  --color-muted-foreground: hsl(220 10% 60%);
+  --color-border: hsl(222 18% 20%);
+  --color-input: hsl(222 18% 20%);
+  --color-popover: hsl(222 20% 11%);
+  --color-popover-foreground: hsl(220 20% 95%);
+
+  --color-primary: hsl(224 70% 60%);
+  --color-accent: hsl(224 76% 65%);
+  --color-sidebar: hsl(222 25% 10%);
+  --color-sidebar-border: hsl(222 20% 18%);
+  --color-sidebar-accent: hsl(222 22% 16%);
+  --color-sidebar-muted: hsl(220 15% 55%);
+}
+
+/* Neutres sombres SOUS UN THÈME. Chaque thème pose ses neutres clairs sur
+   `:root[data-theme="x"]`, qui pèse (0,2,0) — `:root` est une pseudo-classe.
+   Le bloc `.dark` ci-dessus ne pèse que (0,1,0) : il perdait toujours, et le
+   mode sombre gardait fond et cartes clairs sous des textes clairs, sous les
+   quatre thèmes (garde-fou : `e2e/theme-sombre.spec.ts`). Ce bloc pèse (0,3,0),
+   comme les blocs sombres propres à chaque thème, qui ne redéfinissent que la
+   couleur de marque (primaire, accent, anneau, barre) : aucun recouvrement. */
+:root[data-theme].dark {
+  --color-background: hsl(222 22% 7%);
+  --color-foreground: hsl(220 20% 95%);
+  --color-card: hsl(222 20% 11%);
+  --color-card-foreground: hsl(220 20% 95%);
+  --color-secondary: hsl(222 20% 11%);
+  --color-secondary-foreground: hsl(220 20% 90%);
+  --color-muted: hsl(222 18% 15%);
+  --color-muted-foreground: hsl(220 10% 64%);
+  --color-border: hsl(222 18% 20%);
+  --color-input: hsl(222 18% 20%);
+  --color-popover: hsl(222 20% 11%);
+  --color-popover-foreground: hsl(220 20% 95%);
+  /* Les accents sombres des quatre thèmes sont clairs : texte foncé dessus. */
+  --color-accent-foreground: hsl(222 40% 10%);
+  --color-sidebar-border: hsl(222 20% 18%);
+  --color-sidebar-accent: hsl(222 22% 16%);
+  --color-sidebar-muted: hsl(220 15% 60%);
+}
+
+
+/* ── Thèmes de plateforme ─────────────────────────────────────────────────────
+ *
+ * Posés par l'administrateur pour TOUTE l'église (Configuration → Apparence),
+ * et non par chaque membre : voir `lib/themesPlateforme.ts`. Ils surchargent les
+ * jetons du `@theme` ci-dessus via `data-theme` sur `<html>`.
+ *
+ * Pourquoi chaque thème a un bloc `.dark` : `:root[data-theme="x"]` pèse (0,2,0)
+ * là où `.dark` ne pèse que (0,1,0). Sans bloc sombre dédié, la palette CLAIRE
+ * d'un thème l'emporterait sur le mode sombre et le rendrait illisible. Le bloc
+ * `:root[data-theme="x"].dark` pèse (0,3,0) : il reprend la main.
+ *
+ * Les blocs sombres ne redéfinissent que ce qui porte la couleur du thème
+ * (primaire, accent, anneau de focus, barre latérale). Les neutres sombres sont
+ * partagés, dans `:root[data-theme].dark` plus haut — ils ne peuvent pas rester
+ * dans `.dark` seul, trop léger face aux neutres clairs d'un thème.
+ *
+ * `--police-titre` ne s'applique qu'aux `h1`/`h2` (règle en fin de fichier) :
+ * dans ce code `h3` sert aussi de micro-libellé en capitales de 10 px, où une
+ * serif de titre ne veut rien dire.
+ */
+
+/* ── Surface de connexion ─────────────────────────────────────────────────────
+ *
+ * Deux jetons pour les surfaces SOMBRES de marque, quel que soit le mode du
+ * membre : le panneau gauche de la connexion (`--connexion-fond-1`, voir
+ * `components/connexion/CadreConnexion.tsx`), la barre latérale et la feuille
+ * de service du tableau de bord.
+ *
+ * `--color-accent` ne convient pas sur ces fonds : il est calibré pour un fond
+ * CLAIR (l'or de Sanctuaire y est un brun sombre, à 4,8:1 sur blanc) et tomberait
+ * sous le seuil de lisibilité sur le bleu nuit. `--connexion-accent` en est la
+ * version claire, vérifiée au-dessus de 6:1 sur le fond de chaque thème.
+ *
+ * Les dégradés et bulles qui utilisaient trois autres jetons (`fond-2`, `fond-3`,
+ * `vif`) ont été retirés au lot 2 du redesign (`docs/passation/12-design.md`).
+ */
+
+/* Sanctuaire — bleu nuit et or, titres en serif. */
+:root[data-theme="sanctuaire"] {
+  --police-titre: 'Cormorant Garamond', Georgia, serif;
+  --police-texte: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-background: hsl(45 20% 96%);
+  --color-foreground: hsl(222 37% 16%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(222 37% 16%);
+  --color-secondary: hsl(45 20% 94%);
+  --color-secondary-foreground: hsl(222 30% 20%);
+  --color-muted: hsl(42 16% 93%);
+  --color-muted-foreground: hsl(222 11% 40%);
+  --color-primary: hsl(222 47% 20%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-accent: hsl(45 76% 31%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(222 37% 16%);
+  --color-border: hsl(42 14% 87%);
+  --color-input: hsl(42 14% 87%);
+  --color-ring: hsl(45 76% 31%);
+
+  --color-sidebar: hsl(222 47% 20%);
+  --color-sidebar-accent: hsl(222 40% 27%);
+  --color-sidebar-border: hsl(222 35% 30%);
+  --color-sidebar-muted: hsl(222 20% 68%);
+
+  /* Page de connexion — surface sombre de marque (voir la note plus bas). */
+  --connexion-fond-1: hsl(222 47% 12%);
+  --connexion-accent: hsl(45 55% 55%);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.3125rem;
+  --radius-lg: 0.375rem;
+}
+
+:root[data-theme="sanctuaire"].dark {
+  --color-primary: hsl(45 62% 58%);
+  --color-primary-foreground: hsl(222 40% 12%);
+  --color-accent: hsl(45 62% 62%);
+  --color-ring: hsl(45 62% 58%);
+  --color-sidebar: hsl(222 32% 11%);
+}
+
+/* Aurore — ivoire et terre cuite, formes arrondies. */
+:root[data-theme="aurore"] {
+  --police-titre: 'Fraunces', Georgia, serif;
+  --police-texte: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-background: hsl(38 50% 96%);
+  --color-foreground: hsl(30 18% 15%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(30 18% 15%);
+  --color-secondary: hsl(36 40% 94%);
+  --color-secondary-foreground: hsl(30 18% 20%);
+  --color-muted: hsl(34 34% 93%);
+  --color-muted-foreground: hsl(28 14% 37%);
+  --color-primary: hsl(16 69% 39%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-accent: hsl(38 53% 32%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(30 18% 15%);
+  --color-border: hsl(33 38% 87%);
+  --color-input: hsl(33 38% 87%);
+  --color-ring: hsl(16 69% 39%);
+
+  --color-sidebar: hsl(18 42% 24%);
+  --color-sidebar-accent: hsl(18 38% 31%);
+  --color-sidebar-border: hsl(18 32% 34%);
+  --color-sidebar-muted: hsl(24 20% 70%);
+
+  --connexion-fond-1: hsl(18 42% 14%);
+  --connexion-accent: hsl(38 62% 62%);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+}
+
+:root[data-theme="aurore"].dark {
+  --color-primary: hsl(16 72% 60%);
+  --color-primary-foreground: hsl(24 30% 10%);
+  --color-accent: hsl(38 62% 60%);
+  --color-ring: hsl(16 72% 60%);
+  --color-sidebar: hsl(20 22% 11%);
+}
+
+/* Épure — presque monochrome, angles nets. */
+:root[data-theme="epure"] {
+  --police-titre: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --police-texte: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(200 7% 7%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(200 7% 7%);
+  --color-secondary: hsl(0 0% 98%);
+  --color-secondary-foreground: hsl(200 7% 12%);
+  --color-muted: hsl(210 8% 96%);
+  --color-muted-foreground: hsl(206 5% 38%);
+  --color-primary: hsl(200 7% 7%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-accent: hsl(224 75% 49%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(200 7% 7%);
+  --color-border: hsl(220 7% 90%);
+  --color-input: hsl(220 7% 90%);
+  --color-ring: hsl(224 75% 49%);
+
+  --color-sidebar: hsl(200 7% 10%);
+  --color-sidebar-accent: hsl(200 7% 18%);
+  --color-sidebar-border: hsl(200 7% 22%);
+  --color-sidebar-muted: hsl(206 6% 62%);
+
+  --connexion-fond-1: hsl(200 8% 8%);
+  --connexion-accent: hsl(0 0% 88%);
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.125rem;
+  --radius-lg: 0.1875rem;
+}
+
+:root[data-theme="epure"].dark {
+  --color-primary: hsl(0 0% 96%);
+  --color-primary-foreground: hsl(200 10% 8%);
+  --color-accent: hsl(224 84% 72%);
+  --color-ring: hsl(224 84% 72%);
+  --color-sidebar: hsl(200 10% 8%);
+}
+
+/* Vitrail — violet profond et ambre. */
+:root[data-theme="vitrail"] {
+  --police-titre: 'Playfair Display', Georgia, serif;
+  --police-texte: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-background: hsl(280 24% 96%);
+  --color-foreground: hsl(263 36% 16%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(263 36% 16%);
+  --color-secondary: hsl(280 24% 94%);
+  --color-secondary-foreground: hsl(263 30% 21%);
+  --color-muted: hsl(280 20% 93%);
+  --color-muted-foreground: hsl(263 16% 39%);
+  --color-primary: hsl(264 44% 33%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-accent: hsl(38 77% 32%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(263 36% 16%);
+  --color-border: hsl(277 26% 89%);
+  --color-input: hsl(277 26% 89%);
+  --color-ring: hsl(264 44% 33%);
+
+  --color-sidebar: hsl(264 44% 26%);
+  --color-sidebar-accent: hsl(264 38% 33%);
+  --color-sidebar-border: hsl(264 32% 37%);
+  --color-sidebar-muted: hsl(270 20% 72%);
+
+  --connexion-fond-1: hsl(264 44% 14%);
+  --connexion-accent: hsl(38 70% 62%);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+}
+
+:root[data-theme="vitrail"].dark {
+  --color-primary: hsl(264 70% 74%);
+  --color-primary-foreground: hsl(264 40% 12%);
+  --color-accent: hsl(38 70% 62%);
+  --color-ring: hsl(264 70% 74%);
+  --color-sidebar: hsl(264 28% 12%);
+}
+
+/* La serif de titre sur les GRANDS titres seulement : le titre de page (`h1`)
+   et ce qui porte explicitement `.titre-serif`. Les `h2` de ce code sont surtout
+   des en-têtes de carte en 14 px, où une serif d'affiche se lit mal. */
+h1, .titre-serif {
+  font-family: var(--police-titre, inherit);
+}
+
+/* ── Surfaces du navigateur, aux couleurs du thème ──────────────────────────── */
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+:where(a, button, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+/* Sur le bleu nuit (barre latérale, feuille de service), l'anneau sombre du thème
+   tomberait à 3:1 : on prend la teinte claire de marque, lisible sur fond sombre. */
+:where(.sidebar-gradient, .bg-sidebar) :where(a, button, summary, [role="button"], [tabindex]):focus-visible {
+  outline-color: var(--connexion-accent, currentColor);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Signature : la tonalité d'un chant ──────────────────────────────────────
+   Un petit encart, comme sur un pupitre, partout où un chant apparaît. Il porte
+   l'accent du thème (l'or de Sanctuaire) : c'est sa seule couleur de marque
+   en dehors des actions. */
+.tonalite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 1.375rem;
+  padding: 0 0.375rem;
+  border-radius: 0.3125rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Variante compacte, dans une ligne de liste dense (bibliothèque de chants). */
+.tonalite.tonalite--petit {
+  min-width: 0;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  font-size: 0.6875rem;
+}
+

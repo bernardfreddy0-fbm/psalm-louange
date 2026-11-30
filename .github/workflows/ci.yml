@@ -1,0 +1,67 @@
+name: CI
+
+# Filet de sécurité : aucune PR ne doit casser test/build.
+# Le lint est informatif (continue-on-error) tant que la dette `any`
+# n'est pas résorbée — il deviendra bloquant ensuite.
+# L'e2e (conditionnel) s'activera tout seul quand le harness Playwright
+# sera livré par le plan autopilot en cours.
+# Aucune entrée non fiable (github.event.*) n'est interpolée ici.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    # Image ÉPINGLÉE, pas `ubuntu-latest` : fin octobre 2026, `latest` est passé
+    # à Ubuntu 26.04, que Playwright 1.60 ne sait pas équiper
+    # (« Playwright does not support chromium on ubuntu26.04-x64 »). L'étape
+    # e2e échouait alors sur toutes les PR, avant le moindre test. À relâcher
+    # quand une version de Playwright prendra la 26.04 en charge.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Lint (informatif — dette en cours de résorption)
+        run: npm run lint
+        continue-on-error: true
+      # Cliquet : la dette de lint ne peut que baisser. Le plafond est le compte
+      # mesuré le 2026-11-02 (84 → 31) ; les 31 restants sont dans du code mort, en
+      # sommeil (Live, AEFV) ou sous interdit (equityEngine). Toute correction doit
+      # ABAISSER ce chiffre dans la même PR — jamais le relever.
+      - name: Lint — pas de nouvelle dette (plafond)
+        run: |
+          PLAFOND=31
+          # `|| true` : eslint sort en erreur dès qu'il y a un problème ; c'est le compte qui juge.
+          n=$( (npx eslint . -f json || true) | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s);console.log(r.reduce((a,f)=>a+f.errorCount+f.warningCount,0))})")
+          echo "Problèmes de lint : $n (plafond $PLAFOND)"
+          if [ "$n" -gt "$PLAFOND" ]; then
+            echo "::error::$n problèmes de lint, plafond $PLAFOND : cette PR ajoute de la dette. Lancer npm run lint."
+            exit 1
+          fi
+      - name: Tests
+        run: npm run test
+      - name: Build
+        run: npm run build
+      # Garde-fou : aucune clé d'API Google dans le bundle PUBLIC. Tout ce qui est
+      # compilé dans `dist/` est lisible par n'importe quel visiteur ; une clé
+      # `VITE_*` y finit en clair. Les appels Google passent par l'API.
+      - name: Aucune clé Google dans le bundle
+        run: |
+          if grep -rlE 'AIza[0-9A-Za-z_-]{35}' dist/; then
+            echo "::error::Une clé d'API Google est compilée dans le bundle public (fichiers ci-dessus)."
+            exit 1
+          fi
+          echo "Aucune clé Google dans dist/."
+      - name: E2E smoke (si présent)
+        run: |
+          if grep -q '"e2e"' package.json; then
+            npx playwright install chromium --with-deps
+            npm run e2e
+          else
+            echo "Pas encore de harness e2e — sera ajouté par l'autopilot."
+          fi
