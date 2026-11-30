@@ -4,6 +4,9 @@ WORKDIR /app
 COPY package*.json .npmrc ./
 RUN npm ci
 COPY . .
+# URL de l'API, compilée dans le bundle (voir .env.example)
+ARG VITE_API_URL=http://localhost:3000
+ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
 # Stage 2 — Serve

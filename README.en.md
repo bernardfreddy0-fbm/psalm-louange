@@ -58,12 +58,12 @@ video and projection technicians.
 | | |
 |---|---|
 | ✅ Front end (this repo) | Released under AGPL-3.0, tested (≈ 475 unit tests, Playwright e2e, CI) |
-| 🚧 API | Separate repo (Hono, Drizzle, PostgreSQL), to be published in phase 1 |
+| ✅ API | [psalm-louange-api](https://github.com/bernardfreddy0-fbm/psalm-louange-api) (Hono, Drizzle, PostgreSQL), AGPL-3.0, with Docker Compose |
 | 🚧 Multi-church | Per-church data isolation and self-service sign-up: see the [roadmap](ROADMAP.md) |
 
-Until the API is published, Psalm cannot be self-hosted on its own. You can already explore
-the code, run the interface and its test suite against a mocked API, and tell us whether
-your church would be interested.
+To install the whole of Psalm (database, storage, API and this interface) in one command,
+follow the Docker Compose setup in [psalm-louange-api](https://github.com/bernardfreddy0-fbm/psalm-louange-api). Let us know whether your church
+would be interested too: that is what sets the priorities.
 
 ## Getting started
 
