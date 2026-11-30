@@ -1,7 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getToken } from '@/lib/apiClient';
 
-const PUSH_API = import.meta.env.VITE_PUSH_API_URL ?? 'https://api-push.a-e-f.fr';
+// Service de notifications push. Non renseigné : les notifications sont
+// désactivées (affichées comme non prises en charge).
+const PUSH_API = ((import.meta.env.VITE_PUSH_API_URL as string | undefined) ?? '').replace(/\/$/, '');
 
 // ── Conversion base64url → ArrayBuffer (requis par l'API Web Push) ────────────
 
@@ -50,7 +52,7 @@ export function usePushNotifications(): PushNotificationState {
 
   // Initialisation : vérifier l'état actuel au montage
   useEffect(() => {
-    if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+    if (!PUSH_API || !('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
       setPermission('unsupported');
       return;
     }
@@ -62,7 +64,7 @@ export function usePushNotifications(): PushNotificationState {
 
   // Abonnement
   const subscribe = useCallback(async () => {
-    if (!('serviceWorker' in navigator)) return;
+    if (!PUSH_API || !('serviceWorker' in navigator)) return;
     setIsLoading(true);
     try {
       // 1. Demander la permission à l'utilisateur

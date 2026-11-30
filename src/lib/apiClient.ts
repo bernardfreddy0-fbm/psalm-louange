@@ -10,7 +10,7 @@
  *   • aucune de ces bases ne respectait `VITE_API_URL`, ce qui les envoyait en
  *     PRODUCTION depuis les tests e2e.
  */
-export const BASE = (import.meta.env.VITE_API_URL as string) || 'https://api.a-e-f.fr';
+export const BASE = (import.meta.env.VITE_API_URL as string) || 'http://localhost:3000';
 
 const TOKEN_KEY   = 'aef_token';
 const REFRESH_KEY = 'aef_refresh_token';

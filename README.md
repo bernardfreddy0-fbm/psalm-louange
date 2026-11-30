@@ -75,12 +75,12 @@ Psalm est **en production pour une église** et en cours de transformation en
 | | |
 |---|---|
 | ✅ Front (ce dépôt) | Publié sous AGPL-3.0, testé (≈ 475 tests unitaires, tests e2e Playwright, CI) |
-| 🚧 API | Dépôt séparé (Hono, Drizzle, PostgreSQL), publication prévue en phase 1 |
+| ✅ API | [psalm-louange-api](https://github.com/bernardfreddy0-fbm/psalm-louange-api) (Hono, Drizzle, PostgreSQL), sous AGPL-3.0, avec Docker Compose |
 | 🚧 Multi-église | Isolation des données par église, inscription autonome : voir la [feuille de route](ROADMAP.md) |
 
-Tant que l'API n'est pas publiée, Psalm ne peut pas encore être installée seule. Tu peux
-déjà explorer le code, lancer l'interface et ses tests sur une API simulée, et nous dire
-si ton église serait intéressée : c'est ce qui fixe les priorités.
+Pour installer Psalm en entier (base, stockage, API et cette interface) en une commande,
+suis le Docker Compose du dépôt [psalm-louange-api](https://github.com/bernardfreddy0-fbm/psalm-louange-api). Dis-nous aussi si ton église
+serait intéressée : c'est ce qui fixe les priorités.
 
 ## Démarrer
 
