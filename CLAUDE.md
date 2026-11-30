@@ -54,6 +54,10 @@ Avant de considérer une tâche finie : `npm run lint`, `npm run test`, `npm run
 
 ## Outils Claude Code du dépôt
 
+Pour toute nouvelle fonctionnalité, suis le skill `nouvelle-fonctionnalite` ;
+pour un nouvel écran, `nouvel-ecran` (dans `.claude/skills/`).
+
+
 `.claude/agents/` et `.claude/rules/` (repris d'ECC, voir `.claude/README.md`) :
 agents de revue `typescript-reviewer`, `react-reviewer`, `rust-reviewer`,
 `security-reviewer`, `code-reviewer`, plus `tdd-guide`, `e2e-runner` et
