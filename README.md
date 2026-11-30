@@ -1,50 +1,86 @@
-# Psalm — la plateforme libre des équipes de louange
+<p align="center">
+  <img src="docs/banner.svg" alt="Psalm — la plateforme libre des équipes de louange" width="100%">
+</p>
 
-**Psalm** aide les églises à organiser leur équipe de louange : planning des cultes,
-absences et disponibilités, bibliothèque de chants, déroulé du service, projection et
-diffusion en direct. C'est une application web installable sur mobile (PWA).
+<p align="center">
+  <a href="LICENSE"><img alt="Licence AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-1c2b52"></a>
+  <a href="https://github.com/bernardfreddy0-fbm/psalm-louange/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bernardfreddy0-fbm/psalm-louange/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-1c2b52">
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-1c2b52">
+  <a href="CONTRIBUTING.md"><img alt="Contributions bienvenues" src="https://img.shields.io/badge/contributions-bienvenues-c9a54a"></a>
+</p>
 
-Psalm est née sur le terrain. Depuis 2026, elle fait tourner chaque dimanche l'équipe de
-louange de l'Église AEF de Lognes (France), avec environ 80 bénévoles.
+<p align="center">
+  <b>Français</b> · <a href="README.en.md">English</a>
+</p>
 
-> *English summary — Psalm is an open-source worship-team management platform (planning,
-> availability, song library, service run-sheet, projection, live streaming). It runs in
-> production for one French church and is being turned into a multi-church platform that
-> any congregation can join or self-host. Contributions are welcome.*
+---
 
-## Pourquoi Psalm
+**Psalm** aide les églises à organiser leur équipe de louange : qui sert quel dimanche,
+qui est absent, quels chants on chante, dans quel ordre se déroule le culte. Les
+responsables planifient, les membres confirment depuis leur téléphone, et toute l'équipe
+voit la même information au même moment.
 
-Beaucoup d'églises, surtout francophones, coordonnent leurs musiciens avec des tableurs,
-des PDF et des groupes WhatsApp. Les outils existants sont payants par utilisateur, en
-anglais et propriétaires. Psalm veut être l'alternative **libre, francophone et
-auto-hébergeable**, où chaque église garde la maîtrise de ses données.
+Psalm n'est pas un prototype. Depuis 2026, elle fait tourner chaque dimanche l'équipe de
+louange de l'Église AEF de Lognes (France) : environ 80 bénévoles, musiciens, choristes,
+techniciens son, vidéo et projection.
 
-## Fonctionnalités
+## Aperçu
 
-- **Planning des dimanches** : affectation par pôle et par instrument, rotations,
-  remplaçants, validation par les responsables
-- **Absences et disponibilités** : chaque membre déclare ses indisponibilités, le planning
-  en tient compte
-- **Bibliothèque de chants** : tonalités, accords, partitions, liens audio et vidéo,
-  historique d'utilisation
-- **Déroulé du culte** : programme du service, feuille de chants, notes pastorales
-- **Projection et direct** : pilotage ProPresenter, suivi du live YouTube, archives vidéo
-- **Membres, départements et rôles** : permissions fines par rôle (conducteur de louange,
-  sonorisateur, vidéaste…)
-- **PWA** : installable sur téléphone, notifications, thème sombre
+<p align="center">
+  <img src="docs/captures/tableau-de-bord-light.png" alt="Tableau de bord : prochain service et équipe du dimanche" width="100%">
+</p>
 
-## Feuille de route
-
-Psalm est aujourd'hui configurée pour une seule église. Le travail en cours la transforme
-en plateforme **multi-église** : voir [`ROADMAP.md`](ROADMAP.md).
-
-## Architecture
-
-| Partie | Technologies |
+| Planning d'équipe | Mon planning |
 |---|---|
-| Front (ce dépôt) | React 19 · TypeScript · Vite · Tailwind · React Query 5 · React Router 7 · TipTap · jsPDF · PWA |
-| API | Hono · Drizzle · PostgreSQL (dépôt séparé, publication prévue dans la feuille de route) |
-| Régie (optionnel) | Coquille Tauri pour le poste de régie (`src-tauri/`) |
+| ![Gestion du planning : affectations par dimanche et par poste](docs/captures/planning-gestion-light.png) | ![Mon planning : confirmer ou décliner ses services](docs/captures/mon-planning-light.png) |
+| **Bibliothèque de chants** | **Programme du culte** |
+| ![Bibliothèque de chants avec tonalités et éditeur de feuille](docs/captures/chants-light.png) | ![Programme du culte en trois étapes](docs/captures/programme-light.png) |
+| **Membres** | **Thème sombre** |
+| ![Annuaire de l'équipe par pôle](docs/captures/membres-light.png) | ![Tableau de bord en thème sombre](docs/captures/tableau-de-bord-dark.png) |
+
+<p align="center">
+  <img src="docs/captures/mobile.png" alt="Psalm sur téléphone" width="260">
+  <br><sub>Installable sur téléphone comme une application (PWA).</sub>
+</p>
+
+<sub>Captures générées avec une API simulée et des données entièrement fictives
+(`CAPTURES=1 npx playwright test e2e/captures.spec.ts`).</sub>
+
+## Ce que Psalm sait faire
+
+**Pour les responsables**
+- Planifier les dimanches poste par poste (dirigeant, chant, musiciens, son, projection,
+  vidéo) et suivre les confirmations
+- Répartir équitablement les services grâce aux rotations et aux statistiques
+- Voir d'un coup d'œil les absences déclarées avant de planifier
+- Préparer le programme du culte et l'exporter en PDF
+- Gérer les membres, les départements et les droits d'accès par rôle
+
+**Pour les membres**
+- Confirmer ou décliner un service en un geste
+- Déclarer ses absences à l'avance
+- Ajouter ses services à son agenda (iCal)
+- Retrouver les chants du dimanche avec tonalité, partition et lien audio
+
+**Le jour du culte**
+- Feuille de chants et projection, avec pilotage de ProPresenter
+- Suivi du direct YouTube et archives vidéo
+
+## État du projet
+
+Psalm est **en production pour une église** et en cours de transformation en
+**plateforme multi-église**.
+
+| | |
+|---|---|
+| ✅ Front (ce dépôt) | Publié sous AGPL-3.0, testé (≈ 475 tests unitaires, tests e2e Playwright, CI) |
+| 🚧 API | Dépôt séparé (Hono, Drizzle, PostgreSQL), publication prévue en phase 1 |
+| 🚧 Multi-église | Isolation des données par église, inscription autonome : voir la [feuille de route](ROADMAP.md) |
+
+Tant que l'API n'est pas publiée, Psalm ne peut pas encore être installée seule. Tu peux
+déjà explorer le code, lancer l'interface et ses tests sur une API simulée, et nous dire
+si ton église serait intéressée : c'est ce qui fixe les priorités.
 
 ## Démarrer
 
@@ -53,35 +89,56 @@ Prérequis : Node.js 20 ou plus.
 ```bash
 git clone https://github.com/bernardfreddy0-fbm/psalm-louange.git
 cd psalm-louange
-cp .env.example .env      # puis renseigner l'URL de ton API
 npm install
-npm run dev               # serveur de développement
+cp .env.example .env      # URL de ton API
+npm run dev
 ```
 
-Autres commandes :
+Sans API, la suite de tests fait tourner toute l'interface sur une API simulée :
 
 ```bash
-npm run build    # vérification TypeScript + build de production
 npm run test     # tests unitaires (Vitest)
-npm run lint     # ESLint
-npm run e2e      # tests de bout en bout (Playwright, API simulée)
+npm run e2e      # parcours complets dans un vrai navigateur (Playwright)
+npm run build    # vérification TypeScript + build de production
 ```
 
-Les tests e2e tournent sur une API simulée : ils ne demandent ni serveur ni compte. Voir
-[`e2e/README.md`](e2e/README.md).
+## Architecture
+
+```
+┌──────────────────────────┐     HTTPS, cookies httpOnly     ┌───────────────────────┐
+│  Psalm (ce dépôt)        │ ──────────────────────────────▶ │  API Psalm            │
+│  React 19 · Vite · PWA   │                                 │  Hono · Drizzle       │
+│  React Query · Tailwind  │ ◀────────────────────────────── │  PostgreSQL · MinIO   │
+└──────────────────────────┘                                 └───────────────────────┘
+          │
+          └── Régie (optionnel) : coquille Tauri pour le poste de projection
+```
+
+| Dossier | Contenu |
+|---|---|
+| `src/pages/` | Les écrans de l'application |
+| `src/components/` | Composants d'interface réutilisables |
+| `src/lib/` | Logique métier pure, testée unitairement |
+| `e2e/` | Tests de bout en bout et API simulée |
+| `src-tauri/` | Application de bureau pour la régie |
+
+## Sécurité et vie privée
+
+Psalm gère des données personnelles de bénévoles. La session vit dans des cookies
+`httpOnly` (aucun jeton lisible en JavaScript), les en-têtes de sécurité sont stricts et la
+CI vérifie qu'aucune clé d'API ne se retrouve dans le code publié. Pour signaler une
+faille : [`SECURITY.md`](SECURITY.md).
 
 ## Contribuer
 
-Les contributions sont les bienvenues : code, traductions, retours d'églises qui veulent
-tester. Commence par [`CONTRIBUTING.md`](CONTRIBUTING.md).
-
-Tu as trouvé une faille de sécurité ? Ne l'ouvre pas en issue publique : suis
-[`SECURITY.md`](SECURITY.md).
+Toutes les aides comptent : code, traductions, documentation, retours d'églises.
+Commence par [`CONTRIBUTING.md`](CONTRIBUTING.md) et la [feuille de route](ROADMAP.md).
+Ton église voudrait tester Psalm ? [Ouvre une issue](https://github.com/bernardfreddy0-fbm/psalm-louange/issues/new/choose).
 
 ## Licence
 
-Psalm est distribuée sous licence **GNU AGPL v3 ou ultérieure** — voir [`LICENSE`](LICENSE).
-Tu peux l'utiliser, l'étudier, la modifier et la redistribuer librement. Si tu proposes une
-version modifiée en ligne, tu dois en publier le code source sous la même licence.
+Psalm est un logiciel libre sous licence **GNU AGPL v3 ou ultérieure** ([`LICENSE`](LICENSE)).
+Tu peux l'utiliser, l'étudier, la modifier et la redistribuer. Si tu proposes une version
+modifiée en ligne, tu dois en publier le code source sous la même licence.
 
 © 2026 Freddy Bernard et les contributeurs de Psalm.
