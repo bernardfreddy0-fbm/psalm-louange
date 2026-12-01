@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/protection-config.mjs\"", "timeout": 10 }] },
-      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/secrets-avant-commit.mjs\"", "timeout": 15 }] }
+      { "matcher": "Bash", "hooks": [{ "type": "command", "if": "Bash(git *commit*)", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/secrets-avant-commit.mjs\"", "timeout": 15 }] }
     ],
     "PostToolUse": [
       { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/console-log.mjs\"", "timeout": 10 }] }
