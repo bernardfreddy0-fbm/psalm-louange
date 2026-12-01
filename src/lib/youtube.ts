@@ -3,7 +3,8 @@ import { apiFetch } from './apiClient';
  * Utilitaires YouTube — flux RSS AEF
  *
  * Le flux RSS retourne les 15 dernières vidéos sans clé API.
- * On l'appelle via notre proxy Vercel (/api/youtube-rss) pour éviter le CORS.
+ * On l'appelle via le proxy nginx du même domaine (`/youtube-rss`, voir
+ * nginx.conf) pour éviter le CORS.
  */
 
 export interface YoutubeVideo {
