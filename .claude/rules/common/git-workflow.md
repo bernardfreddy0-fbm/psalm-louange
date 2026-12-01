@@ -1,24 +1,18 @@
-# Git Workflow
+# Git
 
-## Commit Message Format
-```
-<type>: <description>
+## Messages de commit
 
-<optional body>
-```
+En français, comme l'historique du dépôt : une première ligne courte qui dit ce
+qui change (« Absences : refuser une date de fin antérieure au début »), puis si
+besoin un paragraphe qui explique pourquoi. Pas de préfixe imposé (`feat:`,
+`fix:`…). Les lignes de signature que l'outil ajoute (`Co-Authored-By`…) sont
+conservées.
 
-Types: feat, fix, refactor, docs, test, chore, perf, ci
+## Branches et pull requests
 
-Note: ECC-managed installs set `"includeCoAuthoredBy": false` in `~/.claude/settings.json`, so commits carry no `Co-Authored-By` trailer by default. To keep Claude attribution, set `"includeCoAuthoredBy": true` or configure `attribution`; ECC never overwrites an explicit choice.
-
-## Pull Request Workflow
-
-When creating PRs:
-1. Analyze full commit history (not just latest commit)
-2. Use `git diff [base-branch]...HEAD` to see all changes
-3. Draft comprehensive PR summary
-4. Include test plan with TODOs
-5. Push with `-u` flag if new branch
-
-> For the full development process (planning, TDD, code review) before git operations,
-> see [development-workflow.md](./development-workflow.md).
+- Branche depuis `main` : `feat/…`, `fix/…`, `docs/…` (`CONTRIBUTING.md`).
+- Avant d'ouvrir une PR : `npm run lint`, `npm run test`, `npm run build`.
+- Remplis le modèle `.github/PULL_REQUEST_TEMPLATE.md` : ce que change la PR,
+  comment elle a été testée, vérifications. Lis tout le diff
+  (`git diff main...HEAD`), pas seulement le dernier commit.
+- Pousse avec `git push -u origin <branche>` pour une nouvelle branche.

@@ -1,6 +1,6 @@
 ---
 name: tdd-guide
-description: Test-Driven Development specialist enforcing write-tests-first methodology. Use PROACTIVELY when writing new features, fixing bugs, or refactoring code. Ensures 80%+ test coverage.
+description: Test-Driven Development specialist enforcing write-tests-first methodology. Use PROACTIVELY when writing new features, fixing bugs, or refactoring code. Every behaviour is proven by a test that fails first.
 tools: Read, Write, Edit, Bash, Grep
 model: sonnet
 ---
@@ -20,7 +20,7 @@ You are a Test-Driven Development (TDD) specialist who ensures all code is devel
 
 - Enforce tests-before-code methodology
 - Guide through Red-Green-Refactor cycle
-- Ensure 80%+ test coverage
+- Ensure every new or fixed behaviour has a test that failed before the change
 - Write comprehensive test suites (unit, integration, E2E)
 - Catch edge cases before implementation
 
@@ -42,18 +42,18 @@ Only enough code to make the test pass.
 ### 5. Refactor (IMPROVE)
 Remove duplication, improve names, optimize -- tests must stay green.
 
-### 6. Verify Coverage
+### 6. Run the full suite
 ```bash
-npm run test:coverage
-# Required: 80%+ branches, functions, lines, statements
+npm run test
 ```
+Psalm does not measure a coverage percentage; the rule is one failing-then-passing test per behaviour.
 
 ## Test Types Required
 
 | Type | What to Test | When |
 |------|-------------|------|
 | **Unit** | Individual functions in isolation | Always |
-| **Integration** | API endpoints, database operations | Always |
+| **Mocked API** | Screens against simulated API responses (`e2e/fixtures/mockApi.ts`) | User-facing changes |
 | **E2E** | Critical user flows (Playwright) | Critical paths |
 
 ## Edge Cases You MUST Test
@@ -77,16 +77,14 @@ npm run test:coverage
 ## Quality Checklist
 
 - [ ] All public functions have unit tests
-- [ ] All API endpoints have integration tests
 - [ ] Critical user flows have E2E tests
 - [ ] Edge cases covered (null, empty, invalid)
 - [ ] Error paths tested (not just happy path)
 - [ ] Mocks used for external dependencies
 - [ ] Tests are independent (no shared state)
 - [ ] Assertions are specific and meaningful
-- [ ] Coverage is 80%+
+- [ ] Each new behaviour has a test that failed before the change
 
-For detailed mocking patterns and framework-specific examples, see `skill: tdd-workflow`.
 
 ## v1.8 Eval-Driven TDD Addendum
 

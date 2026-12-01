@@ -183,17 +183,11 @@ Component test with RTL + JSDOM cannot:
 - Test browser-native animation, CSS transitions
 - Test cross-frame interactions (iframes, popups)
 
-For those, use Playwright Component Testing or end-to-end Playwright/Cypress runs. See [e2e-testing skill](../../skills/e2e-testing/SKILL.md).
+For those, use Playwright Component Testing or end-to-end Playwright/Cypress runs. In Psalm, see `e2e/README.md` and the **e2e-runner** agent.
 
-## Coverage Targets
+## What to test
 
-| Layer | Target |
-|---|---|
-| Pure utility functions | ≥90% |
-| Custom hooks | ≥85% |
-| Components (presentational) | ≥80% — behavior, not lines |
-| Container components | ≥70% — golden paths + error states |
-| Pages (E2E covered separately) | Smoke test per route minimum |
+Psalm enforces no coverage percentage. Test every behaviour you add or fix: pure logic in `src/lib/` with Vitest, user journeys with Playwright (one smoke test per new route at minimum).
 
 ## Anti-Patterns
 
@@ -205,4 +199,4 @@ For those, use Playwright Component Testing or end-to-end Playwright/Cypress run
 
 ## Skill Reference
 
-See `skills/react-testing/SKILL.md` for end-to-end test examples, MSW patterns, and accessibility test scaffolding.
+See `e2e/membres.spec.ts` for an end-to-end example with the simulated API.

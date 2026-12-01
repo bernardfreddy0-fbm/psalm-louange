@@ -1,57 +1,35 @@
-# Testing Requirements
+# Tests
 
-## Minimum Test Coverage: 80%
+## Ce que le projet exige
 
-Test Types (ALL required):
-1. **Unit Tests** - Individual functions, utilities, components
-2. **Integration Tests** - API endpoints, database operations
-3. **E2E Tests** - Critical user flows (framework chosen per language)
+Psalm ne mesure pas de taux de couverture. La règle est celle de `CONTRIBUTING.md` :
+**chaque comportement ajouté ou corrigé est prouvé par un test qui échoue avant
+et passe après.**
 
-## Test-Driven Development
+- **Vitest** (`src/__tests__/`) : toute logique de `src/lib/`. Cas nominal,
+  cas limites (vide, date en bord d'année, valeur manquante) et cas d'erreur.
+- **Playwright** (`e2e/`, API simulée) : les parcours utilisateur importants.
+  Voir l'agent `e2e-runner`.
+- Pas de test d'intégration sur une base de données ici : l'API est un dépôt séparé.
 
-MANDATORY workflow:
-1. Write test first (RED)
-2. Run test - it should FAIL
-3. Write minimal implementation (GREEN)
-4. Run test - it should PASS
-5. Refactor (IMPROVE)
-6. Verify coverage (80%+)
+## Test d'abord
 
-## Troubleshooting Test Failures
+1. Écrire le test (ROUGE).
+2. Le lancer : il doit échouer.
+3. Écrire le minimum pour le faire passer (VERT).
+4. Le relancer : il doit passer.
+5. Améliorer le code, tests toujours verts.
 
-1. Use **tdd-guide** agent
-2. Check test isolation
-3. Verify mocks are correct
-4. Fix implementation, not tests (unless tests are wrong)
+## Conventions
 
-## Agent Support
+- Imports **relatifs** dans les tests (`../lib/...`), pas d'alias `@/`.
+- Titres `describe` / `it` en français qui décrivent le comportement.
+- Un commentaire en tête du fichier dit ce que le test verrouille.
+- Données fictives uniquement (`@example.invalid`) ; dates explicites, jamais
+  `new Date()` non figée.
+- Structure Préparer / Agir / Vérifier.
 
-- **tdd-guide** - Use PROACTIVELY for new features, enforces write-tests-first
+## Quand un test échoue
 
-## Test Structure (AAA Pattern)
-
-Prefer Arrange-Act-Assert structure for tests:
-
-```typescript
-test('calculates similarity correctly', () => {
-  // Arrange
-  const vector1 = [1, 0, 0]
-  const vector2 = [0, 1, 0]
-
-  // Act
-  const similarity = calculateCosineSimilarity(vector1, vector2)
-
-  // Assert
-  expect(similarity).toBe(0)
-})
-```
-
-### Test Naming
-
-Use descriptive names that explain the behavior under test:
-
-```typescript
-test('returns empty array when no markets match query', () => {})
-test('throws error when API key is missing', () => {})
-test('falls back to substring search when Redis is unavailable', () => {})
-```
+Corrige le code, pas le test, sauf si le test est faux. Ne désactive jamais un
+test pour obtenir une CI verte.

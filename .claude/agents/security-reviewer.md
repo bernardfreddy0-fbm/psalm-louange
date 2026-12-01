@@ -31,7 +31,8 @@ You are an expert security specialist focused on identifying and remediating vul
 
 ```bash
 npm audit --audit-level=high
-npx eslint . --plugin security
+npm run lint
+grep -rnE 'AIza[0-9A-Za-z_-]{35}' dist/   # after npm run build: no Google key in the public bundle
 ```
 
 ## Review Workflow
@@ -110,7 +111,7 @@ If you find a CRITICAL vulnerability:
 
 ## Reference
 
-For detailed vulnerability patterns, code examples, report templates, and PR review templates, see skill: `security-review`.
+For a full security pass, the `security-review` command can also be run.
 
 ---
 

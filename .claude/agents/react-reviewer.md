@@ -121,15 +121,11 @@ You DO NOT refactor or rewrite code — you report findings only.
 ## Diagnostic Commands
 
 ```bash
-# Required
-npx eslint . --ext .tsx,.jsx                          # ensure eslint-plugin-react-hooks is configured
-npm run typecheck --if-present                        # respect project's canonical command
-tsc --noEmit -p <tsconfig>                            # fallback if no script
+# Psalm (ESLint 9 flat config, eslint-plugin-react-hooks already configured)
+npm run lint
+npx tsc -p tsconfig.app.json --noEmit
 
 # Useful
-npx eslint . --ext .tsx,.jsx --rule 'react-hooks/exhaustive-deps: error'
-npx eslint . --rule 'jsx-a11y/alt-text: error' --rule 'jsx-a11y/anchor-is-valid: error'
-npx prettier --check .
 npm audit                                             # supply-chain advisories
 ```
 
@@ -159,7 +155,7 @@ Always include the file path and line number. Quote the offending snippet when i
 
 - Agents: `typescript-reviewer` (generic TS/JS, invoked alongside on `.tsx`/`.jsx`), `security-reviewer` (project-wide audit)
 - Rules: `rules/react/coding-style.md`, `rules/react/hooks.md`, `rules/react/patterns.md`, `rules/react/security.md`, `rules/react/testing.md`
-- Skills: `skills/react-patterns/`, `skills/react-testing/`, `skills/accessibility/`
+- Project: `docs/design-system.md`, skills `nouvelle-fonctionnalite` and `nouvel-ecran`
 - Commands: `/react-review`, `/react-build`, `/react-test`
 
 ---

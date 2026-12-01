@@ -34,7 +34,7 @@ Before marking code complete:
 - [ ] No hardcoded secrets or credentials
 - [ ] No console.log or debug statements
 - [ ] Tests exist for new functionality
-- [ ] Test coverage meets 80% minimum
+- [ ] Each new behaviour has a test that failed before the change
 
 ## Security Review Triggers
 
@@ -66,8 +66,7 @@ Use these agents for code review:
 | **code-reviewer** | General code quality, patterns, best practices |
 | **security-reviewer** | Security vulnerabilities, OWASP Top 10 |
 | **typescript-reviewer** | TypeScript/JavaScript specific issues |
-| **python-reviewer** | Python specific issues |
-| **go-reviewer** | Go specific issues |
+| **react-reviewer** | React components and hooks |
 | **rust-reviewer** | Rust specific issues |
 
 ## Review Workflow
@@ -77,7 +76,7 @@ Use these agents for code review:
 2. Check security checklist first
 3. Review code quality checklist
 4. Run relevant tests
-5. Verify coverage >= 80%
+5. Check each new behaviour has a test
 6. Use appropriate agent for detailed review
 ```
 
