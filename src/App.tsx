@@ -49,9 +49,15 @@ const ResetPasswordPage   = lazy(() => import('@/pages/ResetPasswordPage'));
 
 // ── Fallback de chargement ────────────────────────────────────────────────────
 
+/**
+ * Squelette affiché pendant le téléchargement d'une page. Il n'apparaît
+ * qu'après un court délai (`apparition-differee`, voir index.css) : au
+ * rechargement, la page arrive presque toujours avant, et l'afficher quand même
+ * faisait clignoter l'écran en gris.
+ */
 function PageLoader() {
   return (
-    <div className="flex-1 p-4 lg:p-6 space-y-4 animate-pulse">
+    <div className="flex-1 p-4 lg:p-6 space-y-4 animate-pulse apparition-differee">
       <div className="h-8 w-48 bg-muted rounded-lg" />
       <div className="h-4 w-72 bg-muted/60 rounded-lg" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">

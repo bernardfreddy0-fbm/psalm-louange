@@ -5,6 +5,7 @@ import App from './App.tsx'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import { initObservabilite } from '@/lib/observabilite'
 import { appliquerThemePlateforme, themeInitial } from '@/lib/themesPlateforme'
+import { doitRechargerApresErreurChunk } from '@/lib/rechargementChunk'
 
 // Le thème de l'église est posé AVANT le premier rendu, depuis le dernier connu
 // en cache. Attendre la requête de configuration ferait apparaître l'écran aux
@@ -18,15 +19,22 @@ void initObservabilite()
 
 // ── Garde-fou anti-page-blanche après déploiement ────────────────────────────
 // Si un chunk lazy ne charge plus (build renommé alors que l'onglet était resté
-// ouvert), Vite émet `vite:preloadError` → on recharge UNE fois pour récupérer
-// l'index.html frais et ses nouveaux chunks.
+// ouvert), Vite émet `vite:preloadError` → on recharge pour récupérer
+// l'index.html frais et ses nouveaux chunks. Au plus une fois par fenêtre de
+// temps (voir `lib/rechargementChunk.ts`) : l'ancienne marque, effacée à chaque
+// chargement, laissait la page se recharger en boucle si le chunk restait
+// introuvable.
 window.addEventListener('vite:preloadError', () => {
-  if (!sessionStorage.getItem('chunkReloaded')) {
-    sessionStorage.setItem('chunkReloaded', '1');
-    window.location.reload();
+  try {
+    const maintenant = Date.now();
+    if (doitRechargerApresErreurChunk(sessionStorage.getItem('chunkReloaded'), maintenant)) {
+      sessionStorage.setItem('chunkReloaded', String(maintenant));
+      window.location.reload();
+    }
+  } catch {
+    // Stockage inaccessible : pas de rechargement automatique plutôt qu'une boucle.
   }
 });
-window.addEventListener('load', () => sessionStorage.removeItem('chunkReloaded'));
 
 // ── Service Worker registration ───────────────────────────────────────────────
 if ('serviceWorker' in navigator) {

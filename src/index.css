@@ -80,6 +80,22 @@ html, body, #root {
   -webkit-overflow-scrolling: touch;
 }
 
+/* ── Apparition différée (squelettes de chargement) ──
+   Invisible pendant 300 ms puis visible : un chargement plus court ne fait
+   rien clignoter. `both` garde l'état invisible pendant le délai. */
+@keyframes apparition-differee {
+  from { visibility: hidden; }
+  to   { visibility: visible; }
+}
+.apparition-differee {
+  animation-name: apparition-differee, pulse;
+  animation-duration: 0s, 2s;
+  animation-delay: 300ms, 0s;
+  animation-timing-function: step-end, cubic-bezier(0.4, 0, 0.6, 1);
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none;
+}
+
 /* ── Bottom sheet mobile : animation d'entrée CSS pure ── */
 /* L'animation CSS garantit que le sheet glisse bien depuis le bas,
    indépendamment du cycle de rendu React. */

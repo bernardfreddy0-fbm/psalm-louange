@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { checkAuth, login as apiLogin, logout as apiLogout, getPermissions, type User } from '@/lib/api';
 import { purgerJetonsHerites } from '@/lib/apiClient';
+import { lireSessionMemorisee, memoriserSession, oublierSession, stockageOnglet } from '@/lib/sessionMemorisee';
 
 interface AuthContextType {
   user: User | null;
@@ -26,11 +27,26 @@ const AuthContext = createContext<AuthContextType>({
 
 const REFRESH_INTERVAL = 5 * 60 * 1000; // 5 min
 
+/**
+ * Session déjà connue de cet onglet (voir `lib/sessionMemorisee.ts`). Lue une
+ * seule fois, au chargement du module : c'est elle qui évite l'écran vide puis
+ * le squelette gris à chaque rechargement. L'API la confirme juste après.
+ */
+const sessionAuDemarrage = (() => {
+  const stockage = stockageOnglet();
+  return stockage ? lireSessionMemorisee(stockage) : null;
+})();
+
+function oublierSessionOnglet() {
+  const stockage = stockageOnglet();
+  if (stockage) oublierSession(stockage);
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser]                     = useState<User | null>(null);
-  const [loading, setLoading]               = useState(true);
-  const [permissionsLoading, setPermLoad]   = useState(true);
-  const [permissions, setPermissions]       = useState<Record<string, string[]>>({});
+  const [user, setUser]                     = useState<User | null>(sessionAuDemarrage?.user ?? null);
+  const [loading, setLoading]               = useState(!sessionAuDemarrage);
+  const [permissionsLoading, setPermLoad]   = useState(!sessionAuDemarrage);
+  const [permissions, setPermissions]       = useState<Record<string, string[]>>(sessionAuDemarrage?.permissions ?? {});
   const intervalRef                         = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const loadPermissions = useCallback(async () => {
@@ -64,9 +80,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('visibilitychange', onFocus);
   }, [user, loadPermissions]);
 
+  // Garde la session de l'onglet à jour, pour le prochain rechargement.
+  useEffect(() => {
+    const stockage = stockageOnglet();
+    if (!stockage || loading || permissionsLoading) return;
+    if (user) memoriserSession(stockage, user, permissions);
+    else oublierSession(stockage);
+  }, [user, permissions, loading, permissionsLoading]);
+
   // Session expirée (HTTP 401) → déconnexion automatique
   useEffect(() => {
     const onUnauthorized = () => {
+      oublierSessionOnglet();
       stopRefresh();
       setUser(null);
       setPermissions({});
@@ -81,8 +106,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const init = async () => {
       try {
+        // Avec une session mémorisée, l'écran est déjà affiché : cette
+        // vérification tourne en arrière-plan et ne fait que confirmer ou
+        // retirer la session.
         const u = await checkAuth();
         setUser(u);
+        if (!u) {
+          oublierSessionOnglet();
+          setPermissions({});
+        }
         if (u) {
           // Session établie : on peut retirer les copies locales des jetons,
           // héritées d'avant la bascule vers les cookies `httpOnly`. La purge
@@ -121,6 +153,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = async () => {
+    oublierSessionOnglet();
     stopRefresh();
     await apiLogout();
     setUser(null);
