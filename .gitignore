@@ -26,6 +26,5 @@ graphify-out/
 
 # Fichiers système et outils locaux
 .DS_Store
-.vercel/
 .gstack/
 .claude/settings.local.json

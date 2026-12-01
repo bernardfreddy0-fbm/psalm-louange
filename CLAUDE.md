@@ -12,6 +12,9 @@ commentaires, messages d'interface) **en français**.
   (`src-tauri/src/propresenter.rs`).
 - **Tests** : Vitest (`src/__tests__/`), Playwright (`e2e/`, voir `e2e/README.md`).
 - L'API est un service séparé, appelé via `VITE_API_URL` (`src/lib/apiClient.ts`).
+- **Production** : conteneur Docker (nginx, `Dockerfile`, `nginx.conf`) déployé par
+  **Coolify**, plus par Vercel. `/version.json` indique le commit en ligne. La CI
+  ne déploie pas : une fusion dans `main` n'est en ligne qu'après le déploiement Coolify.
 
 ## Arborescence
 
