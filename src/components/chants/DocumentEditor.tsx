@@ -119,6 +119,8 @@ export function DocumentEditor({ sundayId, selectedSong, onUsedSongsChange }: Do
   });
 
   useEffect(() => {
+    // Tiptap ≥ 3.3x : un éditeur détruit n'a plus de gestionnaire de commandes.
+    if (editor?.isDestroyed) return;
     if (!editor || !sundayId) {
       editor?.commands.clearContent();
       setSaveStatus('saved');
@@ -133,7 +135,7 @@ export function DocumentEditor({ sundayId, selectedSong, onUsedSongsChange }: Do
     setSaveStatus('saving');
     loadDocument(sundayId).then(html => {
       // Vérifier que l'utilisateur n'a pas changé de dimanche pendant le chargement
-      if (currentSundayId.current !== sundayId) return;
+      if (currentSundayId.current !== sundayId || editor.isDestroyed) return;
       if (html) {
         const clean = DOMPurify.sanitize(html);
         editor.commands.setContent(clean);
