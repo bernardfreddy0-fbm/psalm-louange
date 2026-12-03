@@ -119,8 +119,11 @@ export function DocumentEditor({ sundayId, selectedSong, onUsedSongsChange }: Do
   });
 
   useEffect(() => {
-    if (!editor || !sundayId) {
-      editor?.commands.clearContent();
+    // Un éditeur détruit (remontage en mode strict) lève une exception dès
+    // qu'on lit `editor.commands` : on ne le touche plus.
+    const editeurVivant = editor && !editor.isDestroyed ? editor : null;
+    if (!editeurVivant || !sundayId) {
+      editeurVivant?.commands.clearContent();
       setSaveStatus('saved');
       setIsLoadingServer(false);
       onUsedSongsChange(new Map());
@@ -133,13 +136,13 @@ export function DocumentEditor({ sundayId, selectedSong, onUsedSongsChange }: Do
     setSaveStatus('saving');
     loadDocument(sundayId).then(html => {
       // Vérifier que l'utilisateur n'a pas changé de dimanche pendant le chargement
-      if (currentSundayId.current !== sundayId) return;
+      if (currentSundayId.current !== sundayId || editeurVivant.isDestroyed) return;
       if (html) {
         const clean = DOMPurify.sanitize(html);
-        editor.commands.setContent(clean);
+        editeurVivant.commands.setContent(clean);
         onUsedSongsChange(extractUsedSongs(clean));
       } else {
-        editor.commands.clearContent();
+        editeurVivant.commands.clearContent();
         onUsedSongsChange(new Map());
       }
       setSaveStatus('saved');
