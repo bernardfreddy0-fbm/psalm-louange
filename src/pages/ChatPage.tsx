@@ -325,7 +325,9 @@ export default function ChatPage() {
         ...prev,
         [ch]: { lastMessage: msgs.at(-1) ?? null, unread: 0 },
       }));
-    } catch {}
+    } catch {
+      // Échec silencieux voulu : l'aperçu se rafraîchira au prochain cycle de chargement.
+    }
   }, []);
 
   const pollNew = useCallback(async () => {
@@ -342,7 +344,9 @@ export default function ChatPage() {
           [activeId]: { lastMessage: newMsgs.at(-1) ?? null, unread: 0 },
         }));
       }
-    } catch {}
+    } catch {
+      // Échec silencieux voulu : les nouveaux messages seront relus au prochain sondage.
+    }
   }, [activeId]);
 
   // Switch channel
@@ -381,7 +385,9 @@ export default function ChatPage() {
               ...prev,
               [ch.id]: { lastMessage: last, unread },
             }));
-          } catch {}
+          } catch {
+            // Échec silencieux voulu : cet aperçu de canal sera relu au prochain cycle.
+          }
         })
       );
     }
